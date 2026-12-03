@@ -12,9 +12,12 @@ from pathlib import Path
 
 def main() -> None:
     source = Path(__file__).resolve().parent / "entry.png"
+    data = source.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise SystemExit(f"{source} is not a PNG file")
     target = Path(os.environ.get("OUTPUT_PATH", "/output/entry.png"))
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(source.read_bytes())
+    target.write_bytes(data)
 
 
 if __name__ == "__main__":
